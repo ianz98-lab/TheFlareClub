@@ -1,6 +1,83 @@
 {
   "libraryId": "838682",
   "cdnHost": "vz-9e97a7eb-c90.b-cdn.net",
-  "collections": [],
-  "videos": []
+  "collections": [
+    {
+      "id": "d8c48ab0-f3ad-469e-a6ed-6ce5eaaf2e11",
+      "slug": "barre-lower-body-20-minutos",
+      "name": "Barré | Lower Body | 20 minutos"
+    },
+    {
+      "id": "3f5e291d-bea4-4e8a-80fa-d700f1617818",
+      "slug": "pilates-abs",
+      "name": "Pilates | Abs"
+    },
+    {
+      "id": "44f34ee2-b342-425f-942b-ca5ccfb943f1",
+      "slug": "pilates-lower-body",
+      "name": "Pilates | Lower Body"
+    },
+    {
+      "id": "7793205f-3f0b-46c3-812a-6562ba06849a",
+      "slug": "pilates-upper-body",
+      "name": "Pilates | Upper Body"
+    }
+  ],
+  "videos": [
+    {
+      "id": "e6bdee1f-f475-4944-89f4-3cfa090d05cb",
+      "title": "10 MINUTOS DE BRAZOS",
+      "collectionId": "7793205f-3f0b-46c3-812a-6562ba06849a",
+      "durationSec": 593,
+      "width": 1920,
+      "height": 1080,
+      "thumbnail": "https://vz-9e97a7eb-c90.b-cdn.net/e6bdee1f-f475-4944-89f4-3cfa090d05cb/thumbnail.jpg",
+      "uploadedAt": "2026-12-10T22:34:21.226",
+      "tags": []
+    },
+    {
+      "id": "b7c681e0-598b-4855-a788-4bf28412e07f",
+      "title": "5 MINUTOS DE BRAZOS",
+      "collectionId": "7793205f-3f0b-46c3-812a-6562ba06849a",
+      "durationSec": 345,
+      "width": 1920,
+      "height": 1080,
+      "thumbnail": "https://vz-9e97a7eb-c90.b-cdn.net/b7c681e0-598b-4855-a788-4bf28412e07f/thumbnail.jpg",
+      "uploadedAt": "2026-12-10T22:32:20.184",
+      "tags": []
+    },
+    {
+      "id": "4d9485ca-772f-40c1-97a1-4ee69655cba3",
+      "title": "7 MINUTOS DE ABS",
+      "collectionId": "3f5e291d-bea4-4e8a-80fa-d700f1617818",
+      "durationSec": 435,
+      "width": 1920,
+      "height": 1080,
+      "thumbnail": "https://vz-9e97a7eb-c90.b-cdn.net/4d9485ca-772f-40c1-97a1-4ee69655cba3/thumbnail.jpg",
+      "uploadedAt": "2026-12-10T22:31:30.703",
+      "tags": []
+    },
+    {
+      "id": "fb417655-68e5-4c93-8895-d8e8fbbd5efd",
+      "title": "5 MINUTOS DE GLÚTEO",
+      "collectionId": "44f34ee2-b342-425f-942b-ca5ccfb943f1",
+      "durationSec": 381,
+      "width": 1920,
+      "height": 1080,
+      "thumbnail": "https://vz-9e97a7eb-c90.b-cdn.net/fb417655-68e5-4c93-8895-d8e8fbbd5efd/thumbnail.jpg",
+      "uploadedAt": "2026-12-10T22:30:56.253",
+      "tags": []
+    },
+    {
+      "id": "c2efb9cb-3d43-4251-9d10-80d8a74ac91c",
+      "title": "20 MINUTOS DE BARRÉ",
+      "collectionId": "d8c48ab0-f3ad-469e-a6ed-6ce5eaaf2e11",
+      "durationSec": 1223,
+      "width": 1920,
+      "height": 1080,
+      "thumbnail": "https://vz-9e97a7eb-c90.b-cdn.net/c2efb9cb-3d43-4251-9d10-80d8a74ac91c/thumbnail.jpg",
+      "uploadedAt": "2026-12-10T22:19:28.237",
+      "tags": []
+    }
+  ]
 }
