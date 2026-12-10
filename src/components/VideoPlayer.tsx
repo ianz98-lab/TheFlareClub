@@ -53,7 +53,7 @@ export function PlaceholderNotice({ hint, ref }: { hint?: string; ref?: Ref<HTML
 const POSTER_SIZES = "(min-width: 1408px) 800px, (min-width: 1024px) 60vw, 100vw";
 
 /**
- * Player embebido (Vimeo/YouTube). Poster limpio con botón de play grande (PlayOverlay).
+ * Player embebido (Vimeo/YouTube/Bunny). Poster limpio con botón de play grande (PlayOverlay).
  * Al darle play la clase entra a "Continuar viendo"; cuando Vimeo avisa que el video
  * terminó (evento `ended` por postMessage) o la usuaria marca "Ya la vi", pasa a su
  * historial de "Ya vistas" (src/lib/user-data.ts → tabla watch_history).
@@ -114,7 +114,7 @@ export function VideoPlayer({ video, title, contentKey, label }: { video: Video;
       <div ref={stage} className="relative mx-auto aspect-video w-full max-w-[calc((100svh-2rem)*16/9)] overflow-hidden rounded-media bg-espresso">
         {live ? (
           // `fullscreen` ya va en allow (allowFullScreen duplicado genera un aviso en consola)
-          <iframe ref={frame} src={embedUrl(video, true)} title={title} className="absolute inset-0 h-full w-full" allow="autoplay; fullscreen; picture-in-picture" />
+          <iframe ref={frame} src={embedUrl(video, true)} title={title} className="absolute inset-0 h-full w-full" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" />
         ) : playing ? (
           <>
             <Image src={video.thumbnail} alt="" fill sizes={POSTER_SIZES} className="object-cover" style={poster} />

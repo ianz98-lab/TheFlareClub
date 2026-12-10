@@ -91,6 +91,16 @@ export const MEDITATIONS = {
   description: "Un espacio para hacer una pausa, escucharte y volver a ti. Elige la meditación que necesites hoy.",
 } as const;
 
+/* ---------------- Videos (Bunny Stream, en prueba) ---------------- */
+export const VIDEO_LIBRARY = {
+  title: "Videos",
+  description: "Todas las clases y videos de The Flare Club en un solo lugar. Elige una categoría o busca por nombre.",
+  empty: {
+    title: "Pronto vas a ver aquí los videos.",
+    description: "En cuanto subamos el primero aparece en esta página, ordenado por categoría.",
+  },
+} as const;
+
 /* ---------------- Cursos (próximamente) ---------------- */
 export const COURSES = {
   status: COURSES_STATUS as "coming-soon" | "live",

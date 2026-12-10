@@ -19,7 +19,26 @@ export function embedUrl(video: Video, autoplay = false): string {
       return `https://stream.mux.com/${video.providerId}.m3u8`;
     case "youtube":
       return `https://www.youtube-nocookie.com/embed/${video.providerId}?autoplay=${ap}&rel=0&modestbranding=1`;
+    case "bunny":
+      return bunnyEmbedUrl(video.providerId, autoplay);
   }
+}
+
+/**
+ * Player de Bunny Stream. `providerId` = "<libraryId>/<videoGuid>" (ver src/content/bunny.ts).
+ *
+ * De pago (Fase 2): activar "Embed view token authentication" en la librería y pasar `signed`, que
+ * calcula un servidor (Supabase Edge Function o similar) con la llave de token, nunca el navegador:
+ *   token = sha256_hex(TOKEN_KEY + videoGuid + expires), expires = unix (p. ej. ahora + 2 h).
+ * Lo demás del player no cambia.
+ */
+export function bunnyEmbedUrl(providerId: string, autoplay = false, signed?: { token: string; expires: number }): string {
+  const q = new URLSearchParams({ autoplay: String(autoplay), preload: "true", responsive: "true" });
+  if (signed) {
+    q.set("token", signed.token);
+    q.set("expires", String(signed.expires));
+  }
+  return `https://iframe.mediadelivery.net/embed/${providerId}?${q}`;
 }
 
 /** Solo mensajes del player de Vimeo (no "algo-vimeo.com"). */

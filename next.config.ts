@@ -11,7 +11,11 @@ const basePath = isPages ? "/TheFlareClub" : "";
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "i.scdn.co" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "i.scdn.co" },
+      // Miniaturas de Bunny Stream (src/content/bunny.json)
+      { protocol: "https", hostname: "*.b-cdn.net" },
+    ],
     // Mismos anchos que las variantes de las fotos (src/lib/image-variants.ts): cada ancho del
     // srcset cae justo en un archivo y 1440 px de pantalla piden la w1600, no la original.
     deviceSizes: [480, 640, 960, 1200, 1600, 2400],
