@@ -66,7 +66,8 @@ const TALKS_PHOTO = STUDIO_PHOTOS.charla;
  * Párrafos, formularios y textos largos no se animan.
  */
 export default function HomePage() {
-  const newClasses = classes.filter((c) => c.isNew || c.featured).slice(0, 4);
+  // Las más nuevas de Bunny (si ninguna es reciente, las últimas que haya)
+  const newClasses = (classes.some((c) => c.isNew) ? classes.filter((c) => c.isNew) : classes).slice(0, 4);
   const featMed = meditations.filter((m) => m.featured).slice(0, 4);
   const workbook = workbooks.find((w) => w.featured) ?? workbooks[0];
   const talksLive = publishedTalks.length > 0;
@@ -278,6 +279,7 @@ export default function HomePage() {
       </section>
 
       {/* 5 · Movement: tarjetas con foto (un solo "Ver todo" por sección, también en móvil) */}
+      {newClasses.length > 0 && (
       <section className="container-x mt-20 sm:mt-28">
         <SectionHeading title="Clases nuevas" href="/movement" />
         <Reveal kind="fade">
@@ -288,10 +290,12 @@ export default function HomePage() {
           </Row>
         </Reveal>
       </section>
+      )}
 
       {/* 6 · Meditaciones: otro ritmo que las clases. El único bloque oscuro de la página (espresso, como
           el player donde se escuchan): filas de lista con la duración y el momento, y el título en Gloock
           claro. `.on-dark` redefine tinta, filetes y foco para este fondo. */}
+      {featMed.length > 0 && (
       <section className="on-dark mt-20 bg-espresso py-16 sm:mt-28 sm:py-24">
         <div className="container-x">
           <SectionHeading title="Meditaciones destacadas" href="/meditaciones" />
@@ -313,6 +317,7 @@ export default function HomePage() {
           </RevealList>
         </div>
       </section>
+      )}
 
       {/* 7 · Workbooks (el mismo bloque que en /workbooks y Mi cuenta) */}
       {workbook && (

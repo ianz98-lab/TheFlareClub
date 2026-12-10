@@ -18,7 +18,7 @@ import type { TagOption } from "@/content/types";
 import { useAuth } from "@/lib/auth";
 import { readLocal, useLocal, writeLocal } from "@/lib/local-store";
 import { DUR, EASE_OUT, SPRING, prefersReducedMotion } from "@/lib/motion";
-import { emptyRoutine, idsOf, isClass, poolFor, PRESETS, ROUTINE_KEYS, STEPS, toQueue, totalMinutes, withIds, type Routine, type RoutinePreset, type StepKey } from "@/lib/routine";
+import { durOf, emptyRoutine, idsOf, isClass, poolFor, PRESETS, ROUTINE_KEYS, STEPS, toQueue, totalMinutes, withIds, type Routine, type RoutinePreset, type StepKey } from "@/lib/routine";
 import { describeRoutine, presetLabel } from "@/lib/movement";
 import { MAX_SAVED, resumeStep, saveRoutine, type PlayingRoutine } from "./routine-store";
 
@@ -106,7 +106,7 @@ export function RoutineBuilder() {
     const dur = filters[`${step}:duration`];
     const focus = filters[`${step}:focus`];
     return stepPool.filter((x) => {
-      if (dur && String(x.duration) !== dur) return false;
+      if (dur && String(durOf(x)) !== dur) return false;
       if (focus && isClass(x) && !x.focus.includes(focus as never)) return false;
       return true;
     });
@@ -128,7 +128,7 @@ export function RoutineBuilder() {
 
   // Solo se ofrecen filtros que devuelven algo en este paso
   const durSource: TagOption<number>[] = step === "close" ? MEDITATION_DURATIONS : DURATIONS;
-  const durOptions = durSource.filter((d) => stepPool.some((x) => x.duration === d.value));
+  const durOptions = durSource.filter((d) => stepPool.some((x) => durOf(x) === d.value));
   const focusOptions = step === "close" ? [] : FOCUS.filter((f) => FOCUS_PRIMARY.includes(f.value) && stepPool.some((x) => isClass(x) && x.focus.includes(f.value)));
 
   // En móvil los cuatro pasos no caben: el activo se desplaza a la vista (solo la fila, no la página)

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type Ref } from "react";
 import type { Video } from "@/content/types";
-import { embedUrl, useVimeoEvents } from "@/lib/video";
+import { embedUrl, usePlayerEvents } from "@/lib/video";
 import { Icon } from "@/components/ui/Icon";
 import { PlayOverlay } from "@/components/ui/PlayOverlay";
 import { minutes } from "@/lib/format";
@@ -54,8 +54,8 @@ const POSTER_SIZES = "(min-width: 1408px) 800px, (min-width: 1024px) 60vw, 100vw
 
 /**
  * Player embebido (Vimeo/YouTube/Bunny). Poster limpio con botón de play grande (PlayOverlay).
- * Al darle play la clase entra a "Continuar viendo"; cuando Vimeo avisa que el video
- * terminó (evento `ended` por postMessage) o la usuaria marca "Ya la vi", pasa a su
+ * Al darle play la clase entra a "Continuar viendo"; cuando el player avisa que el video
+ * terminó (evento `ended` por postMessage; Vimeo y Bunny) o la usuaria marca "Ya la vi", pasa a su
  * historial de "Ya vistas" (src/lib/user-data.ts → tabla watch_history).
  * No se muestra porcentaje de avance: hoy no se mide (sería un número inventado).
  * Con el celular acostado el video nunca es más alto que la pantalla y, al darle play, queda centrado
@@ -94,8 +94,9 @@ export function VideoPlayer({ video, title, contentKey, label }: { video: Video;
     }
   }, [playing]);
 
-  useVimeoEvents(
+  usePlayerEvents(
     frame,
+    video.provider,
     {
       play: () => setEnded(false),
       ended: () => {
@@ -103,7 +104,7 @@ export function VideoPlayer({ video, title, contentKey, label }: { video: Video;
         setEnded(true);
       },
     },
-    live && video.provider === "vimeo",
+    live,
   );
 
   const poster = video.thumbnailFocal ? { objectPosition: video.thumbnailFocal } : undefined;

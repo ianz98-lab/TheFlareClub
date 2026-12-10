@@ -25,19 +25,24 @@ export function MovementFinder({ pool = classes }: { pool?: MovementClass[] }) {
       renderItem={(c) => <ClassCard c={c} />}
       // Pestañas: Todas · Pilates · Barre · Calentamientos · Estiramientos (?type=warmup|stretching)
       tabParam="type"
-      tabs={[{ value: "", label: "Todas" }, ...CLASS_TYPES.map((t) => ({ value: t.value, label: t.label, match: (c: MovementClass) => c.type === t.value }))]}
+      tabs={[{ value: "", label: "Todas" }, ...CLASS_TYPES.filter((t) => pool.some((c) => c.type === t.value)).map((t) => ({ value: t.value, label: t.label, match: (c: MovementClass) => c.type === t.value }))]}
       facets={[
-        { key: "duration", label: "Duración", multi: true, options: DURATIONS.map(str), match: (c, v) => v.includes(String(c.duration)) },
-        { key: "focus", label: "Enfoque", multi: true, options: FOCUS.filter((f) => FOCUS_PRIMARY.includes(f.value)).map(str), match: (c, v) => v.some((x) => c.focus.includes(x as MovementClass["focus"][number])) },
-        {
-          key: "style",
-          label: "Estilo",
-          options: [
-            { value: "pilates-flow", label: "Flow" },
-            { value: "pilates-strength", label: "Strength" },
-          ],
-          match: (c, v) => v.includes(c.style),
-        },
+        { key: "duration", label: "Duración", multi: true, options: DURATIONS.filter((d) => pool.some((c) => c.bucket === d.value)).map(str), match: (c, v) => v.includes(String(c.bucket)) },
+        { key: "focus", label: "Enfoque", multi: true, options: FOCUS.filter((f) => FOCUS_PRIMARY.includes(f.value) && pool.some((c) => c.focus.includes(f.value))).map(str), match: (c, v) => v.some((x) => c.focus.includes(x as MovementClass["focus"][number])) },
+        // Flow / Strength solo si hay clases de los dos estilos (hoy Bunny no distingue el estilo)
+        ...(pool.some((c) => c.style === "pilates-strength")
+          ? [
+              {
+                key: "style",
+                label: "Estilo",
+                options: [
+                  { value: "pilates-flow", label: "Flow" },
+                  { value: "pilates-strength", label: "Strength" },
+                ],
+                match: (c: MovementClass, v: string[]) => v.includes(c.style),
+              },
+            ]
+          : []),
       ]}
       search={(c, q) => c.title.toLowerCase().includes(q.toLowerCase())}
       searchPlaceholder="Buscar clase"
