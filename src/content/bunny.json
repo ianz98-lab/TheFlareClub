@@ -4,6 +4,21 @@
       "id": "838682",
       "section": "movement",
       "name": "Movement"
+    },
+    {
+      "id": "838765",
+      "section": "cursos",
+      "name": "Cursos"
+    },
+    {
+      "id": "838766",
+      "section": "meditaciones",
+      "name": "Meditaciones"
+    },
+    {
+      "id": "838767",
+      "section": "charlas",
+      "name": "Charlas"
     }
   ],
   "collections": [

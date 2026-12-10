@@ -9,6 +9,7 @@
  *
  * Las librerías y su sección están en scripts/bunny/libraries.json (datos públicos).
  * Llaves (nunca en código, el repo es público), en variables de entorno:
+ *   BUNNY_ACCOUNT_KEY  API key de la cuenta: con ella el sync pide la llave de solo lectura de cada librería
  *   BUNNY_KEYS     JSON { "<libraryId>": "<llave>" } con la llave de cada librería (basta la de solo lectura)
  *   BUNNY_API_KEY  alternativa: una sola llave para todas (sirve mientras haya una sola librería)
  *
@@ -21,11 +22,19 @@ const OUT = fileURLToPath(new URL("../../src/content/bunny.json", import.meta.ur
 const CONFIG = fileURLToPath(new URL("./libraries.json", import.meta.url));
 const { libraries } = JSON.parse(await readFile(CONFIG, "utf8"));
 const keys = process.env.BUNNY_KEYS ? JSON.parse(process.env.BUNNY_KEYS) : {};
+if (process.env.BUNNY_ACCOUNT_KEY) {
+  for (const l of libraries) {
+    if (keys[l.id]) continue;
+    const res = await fetch(`https://api.bunny.net/videolibrary/${l.id}`, { headers: { AccessKey: process.env.BUNNY_ACCOUNT_KEY, accept: "application/json" } });
+    if (!res.ok) throw new Error(`Bunny ${res.status} al leer la librería ${l.name} (${l.id})`);
+    keys[l.id] = (await res.json()).ReadOnlyApiKey;
+  }
+}
 const keyOf = (id) => keys[id] ?? process.env.BUNNY_API_KEY;
 
 const missing = libraries.filter((l) => !keyOf(l.id));
 if (missing.length) {
-  console.error(`Falta la llave de: ${missing.map((l) => `${l.name} (${l.id})`).join(", ")}. Usa BUNNY_KEYS o BUNNY_API_KEY.`);
+  console.error(`Falta la llave de: ${missing.map((l) => `${l.name} (${l.id})`).join(", ")}. Usa BUNNY_ACCOUNT_KEY, BUNNY_KEYS o BUNNY_API_KEY.`);
   process.exit(1);
 }
 
