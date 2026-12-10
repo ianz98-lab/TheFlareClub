@@ -1,0 +1,49 @@
+name: Sincronizar videos de Bunny
+
+# Lee la Video Library de Bunny Stream y actualiza src/content/bunny.json (scripts/bunny/sync.mjs).
+# Si hubo cambios, hace commit en main y vuelve a publicar el sitio (pages.yml). Si no, no hace nada.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: bunny-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Leer Bunny
+        env:
+          BUNNY_API_KEY: ${{ secrets.BUNNY_API_KEY }}
+          BUNNY_LIBRARY_ID: "838682"
+          BUNNY_CDN_HOSTNAME: vz-9e97a7eb-c90.b-cdn.net
+        run: node scripts/bunny/sync.mjs
+      - name: Commit y publicar si cambió
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- src/content/bunny.json; then
+            echo "Bunny sin cambios."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/bunny.json
+          git commit -m "Sincroniza videos de Bunny"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Un push con GITHUB_TOKEN no dispara otros workflows: se lanza la publicación a mano.
+          gh workflow run pages.yml --ref main

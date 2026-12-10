@@ -6,7 +6,7 @@
 
 export type Access = "public" | "free" | "member" | "paid";
 
-export type VideoProvider = "vimeo" | "mux" | "youtube";
+export type VideoProvider = "vimeo" | "mux" | "youtube" | "bunny";
 
 /** Asset de video compartido. Nunca se aloja el archivo, solo el id del proveedor. */
 export interface Video {
@@ -18,7 +18,7 @@ export interface Video {
   /** object-position de la miniatura al recortarla (tarjetas 4:5, póster 16:9). Ej. "center 30%" */
   thumbnailFocal?: string;
   /** Warm-ups y shorts se marcan aquí para poder reutilizarlos */
-  kind: "class" | "warmup" | "meditation" | "lesson" | "talk";
+  kind: "class" | "warmup" | "meditation" | "lesson" | "talk" | "library";
   /** Id de muestra (aún no hay video real en Vimeo): el player no monta el iframe */
   placeholder?: boolean;
 }
