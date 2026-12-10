@@ -3,10 +3,10 @@ import { focusOf, placementOf, prettyTitle, slugify, typeOf } from "./catalog";
 import type { DurationBucket, MovementClass } from "./types";
 
 /**
- * Clases de Movement: los videos de Bunny cuya colección cae en Movement (ver catalog.ts).
- * - Tipo (Pilates, Barre, Estiramientos, Calentamientos): el primer nivel de la colección.
- * - Enfoque: los demás niveles de la colección y el título ("5 MINUTOS DE GLÚTEO" → Glutes).
- * - Duración: la del video. Descripción: la de Bunny si la tiene.
+ * Clases de Movement: los videos de Bunny de la librería Movement (ver catalog.ts).
+ * - Tipo (Pilates, Barre, Estiramientos, Calentamientos): la colección de Bunny.
+ * - Enfoque: el título ("Glúteo · 6 min" → Glutes) y lo que quede en la colección.
+ * - Duración: la real del video (los minutos del título se ignoran). Descripción: la de Bunny si la tiene.
  * Nivel, instructora y equipo aún no vienen de Bunny: valores por defecto hasta tener dónde editarlos.
  */
 
@@ -40,7 +40,7 @@ export const classes: MovementClass[] = bunnyVideos.flatMap((v): MovementClass[]
   return [
     {
       id: `cls-${v.id}`,
-      slug: uniqueSlug(slugify(title), v.id),
+      slug: uniqueSlug(slugify(`${title} ${duration} min`), v.id),
       title,
       description: v.description ?? (kind.type === "pilates" || kind.type === "barre" ? `Clase de ${label} de ${duration} minutos.` : `Un ${label} de ${duration} minutos.`),
       videoId: `bunny-${v.id}`,

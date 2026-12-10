@@ -1,44 +1,55 @@
 #!/usr/bin/env node
 /**
- * Sincroniza la Video Library de Bunny Stream con src/content/bunny.json (la lee la página /videos).
+ * Sincroniza las Video Libraries de Bunny Stream con src/content/bunny.json (lo leen Movement y /videos).
  *
- * Lo corre la GitHub Action .github/workflows/bunny-sync.yml a mano (workflow_dispatch).
- * Las colecciones de Bunny son las categorías de la página: Mariana sube cada video a su colección y
- * no hace falta nada más. Solo entran los videos ya procesados (status 4).
+ * Organización en Bunny (Ian, 10-dic): una librería por sección del sitio (Movement, Cursos,
+ * Meditaciones, Charlas); dentro, una colección por tipo (Pilates, Barre, Estiramientos, Calentamientos;
+ * en Cursos, una por curso); el título del video dice qué es ("Abs · 7 min"). La duración que muestra el
+ * sitio es siempre la real del video, no la del título. Solo entran los videos procesados (status 4).
  *
- * Variables:
- *   BUNNY_API_KEY       llave de la librería (basta la de solo lectura). Secreto del repo, nunca en código.
- *   BUNNY_LIBRARY_ID    id de la Video Library (público: va en cada URL de embed).
- *   BUNNY_CDN_HOSTNAME  host del CDN de la librería (público: sirve las miniaturas).
+ * Las librerías y su sección están en scripts/bunny/libraries.json (datos públicos).
+ * Llaves (nunca en código, el repo es público), en variables de entorno:
+ *   BUNNY_ACCOUNT_KEY  API key de la cuenta: con ella el sync pide la llave de solo lectura de cada librería
+ *   BUNNY_KEYS     JSON { "<libraryId>": "<llave>" } con la llave de cada librería (basta la de solo lectura)
+ *   BUNNY_API_KEY  alternativa: una sola llave para todas (sirve mientras haya una sola librería)
  *
- * El archivo no lleva fecha de sincronización: si Bunny no cambió, el JSON queda idéntico y la
- * Action no hace commit ni vuelve a publicar.
+ * El archivo no lleva fecha de sincronización: si Bunny no cambió, el JSON queda idéntico.
  */
 import { writeFile, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const OUT = fileURLToPath(new URL("../../src/content/bunny.json", import.meta.url));
-const { BUNNY_API_KEY: key, BUNNY_LIBRARY_ID: libraryId, BUNNY_CDN_HOSTNAME: cdnHost } = process.env;
+const CONFIG = fileURLToPath(new URL("./libraries.json", import.meta.url));
+const { libraries } = JSON.parse(await readFile(CONFIG, "utf8"));
+const keys = process.env.BUNNY_KEYS ? JSON.parse(process.env.BUNNY_KEYS) : {};
+if (process.env.BUNNY_ACCOUNT_KEY) {
+  for (const l of libraries) {
+    if (keys[l.id]) continue;
+    const res = await fetch(`https://api.bunny.net/videolibrary/${l.id}`, { headers: { AccessKey: process.env.BUNNY_ACCOUNT_KEY, accept: "application/json" } });
+    if (!res.ok) throw new Error(`Bunny ${res.status} al leer la librería ${l.name} (${l.id})`);
+    keys[l.id] = (await res.json()).ReadOnlyApiKey;
+  }
+}
+const keyOf = (id) => keys[id] ?? process.env.BUNNY_API_KEY;
 
-if (!key || !libraryId || !cdnHost) {
-  console.error("Faltan BUNNY_API_KEY, BUNNY_LIBRARY_ID o BUNNY_CDN_HOSTNAME.");
+const missing = libraries.filter((l) => !keyOf(l.id));
+if (missing.length) {
+  console.error(`Falta la llave de: ${missing.map((l) => `${l.name} (${l.id})`).join(", ")}. Usa BUNNY_ACCOUNT_KEY, BUNNY_KEYS o BUNNY_API_KEY.`);
   process.exit(1);
 }
 
-const API = `https://video.bunnycdn.com/library/${libraryId}`;
-
-async function get(path) {
-  const res = await fetch(`${API}${path}`, { headers: { AccessKey: key, accept: "application/json" } });
-  if (!res.ok) throw new Error(`Bunny ${res.status} en ${path}: ${(await res.text()).slice(0, 200)}`);
+async function get(libraryId, path) {
+  const res = await fetch(`https://video.bunnycdn.com/library/${libraryId}${path}`, { headers: { AccessKey: keyOf(libraryId), accept: "application/json" } });
+  if (!res.ok) throw new Error(`Bunny ${res.status} en ${libraryId}${path}: ${(await res.text()).slice(0, 200)}`);
   return res.json();
 }
 
 /** Recorre todas las páginas de un listado de Bunny ({ items, totalItems }). */
-async function all(path) {
+async function all(libraryId, path) {
   const out = [];
   for (let page = 1; ; page++) {
     const sep = path.includes("?") ? "&" : "?";
-    const data = await get(`${path}${sep}page=${page}&itemsPerPage=100`);
+    const data = await get(libraryId, `${path}${sep}page=${page}&itemsPerPage=100`);
     out.push(...data.items);
     if (!data.items.length || out.length >= data.totalItems) return out;
   }
@@ -63,38 +74,51 @@ const tagsOf = (v) =>
 
 const descriptionOf = (v) => (v.metaTags ?? []).find((t) => /^(description|descripcion|descripción)$/i.test(t.property ?? ""))?.value?.trim() || undefined;
 
-const [rawCollections, rawVideos] = await Promise.all([all("/collections?orderBy=date"), all("/videos?orderBy=date")]);
+const collections = [];
+const videos = [];
+let processing = 0;
 
-const collections = rawCollections
-  .map((c) => ({ id: c.guid, slug: slugify(c.name), name: c.name.trim() }))
-  .sort((a, b) => a.name.localeCompare(b.name, "es"));
-const byId = new Map(collections.map((c) => [c.id, c]));
+for (const lib of libraries) {
+  const [rawCollections, rawVideos] = await Promise.all([all(lib.id, "/collections?orderBy=date"), all(lib.id, "/videos?orderBy=date")]);
+  const ids = new Set(rawCollections.map((c) => c.guid));
+  processing += rawVideos.filter((v) => v.status !== 4).length;
+  collections.push(...rawCollections.map((c) => ({ id: c.guid, libraryId: lib.id, slug: slugify(c.name), name: c.name.trim() })));
+  videos.push(
+    ...rawVideos
+      .filter((v) => v.status === 4)
+      .map((v) => ({
+        id: v.guid,
+        libraryId: lib.id,
+        title: (v.title ?? "").replace(/\.(mp4|mov|m4v|webm|mkv)$/i, "").trim() || "Sin título",
+        description: v.description?.trim() || descriptionOf(v),
+        collectionId: ids.has(v.collectionId) ? v.collectionId : null,
+        durationSec: Math.round(v.length ?? 0),
+        width: v.width ?? null,
+        height: v.height ?? null,
+        thumbnail: v.thumbnailUrl ?? "",
+        uploadedAt: v.dateUploaded,
+        tags: tagsOf(v),
+      })),
+  );
+}
 
-const videos = rawVideos
-  .filter((v) => v.status === 4)
-  .map((v) => ({
-    id: v.guid,
-    title: (v.title ?? "").replace(/\.(mp4|mov|m4v|webm|mkv)$/i, "").trim() || "Sin título",
-    description: descriptionOf(v),
-    collectionId: byId.has(v.collectionId) ? v.collectionId : null,
-    durationSec: Math.round(v.length ?? 0),
-    width: v.width ?? null,
-    height: v.height ?? null,
-    thumbnail: `https://${cdnHost}/${v.guid}/${v.thumbnailFileName || "thumbnail.jpg"}`,
-    uploadedAt: v.dateUploaded,
-    tags: tagsOf(v),
-  }))
-  .sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt));
+collections.sort((a, b) => a.name.localeCompare(b.name, "es"));
+videos.sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt));
 
 // Solo las colecciones que tienen algún video listo (una colección vacía no es una pestaña útil)
 const used = new Set(videos.map((v) => v.collectionId));
-const data = { libraryId: String(libraryId), cdnHost, collections: collections.filter((c) => used.has(c.id)), videos };
+const data = {
+  libraries: libraries.map(({ id, section, name }) => ({ id, section, name })),
+  collections: collections.filter((c) => used.has(c.id)),
+  videos,
+};
 const json = `${JSON.stringify(data, null, 2)}\n`;
 
 const prev = await readFile(OUT, "utf8").catch(() => "");
+const summary = `${videos.length} videos en ${data.collections.length} colecciones de ${libraries.length} librería(s)`;
 if (prev === json) {
-  console.log(`Sin cambios: ${videos.length} videos en ${data.collections.length} colecciones.`);
+  console.log(`Sin cambios: ${summary}.`);
 } else {
   await writeFile(OUT, json);
-  console.log(`Actualizado: ${videos.length} videos en ${data.collections.length} colecciones (${rawVideos.length - videos.length} aún procesando).`);
+  console.log(`Actualizado: ${summary} (${processing} aún procesando).`);
 }
