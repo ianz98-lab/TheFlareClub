@@ -1,33 +1,79 @@
 {
-  "libraryId": "838682",
-  "cdnHost": "vz-9e97a7eb-c90.b-cdn.net",
+  "libraries": [
+    {
+      "id": "838682",
+      "section": "movement",
+      "name": "Movement"
+    }
+  ],
   "collections": [
     {
-      "id": "d8c48ab0-f3ad-469e-a6ed-6ce5eaaf2e11",
-      "slug": "barre-lower-body-20-minutos",
-      "name": "Barré | Lower Body | 20 minutos"
+      "id": "2048f53a-1519-4f7a-a4c0-13800eb70935",
+      "libraryId": "838682",
+      "slug": "barre",
+      "name": "Barre"
     },
     {
-      "id": "3f5e291d-bea4-4e8a-80fa-d700f1617818",
-      "slug": "pilates-abs",
-      "name": "Pilates | Abs"
+      "id": "42224f87-bccc-417b-a0ba-6b77de14cf74",
+      "libraryId": "838682",
+      "slug": "calentamientos",
+      "name": "Calentamientos"
     },
     {
-      "id": "44f34ee2-b342-425f-942b-ca5ccfb943f1",
-      "slug": "pilates-lower-body",
-      "name": "Pilates | Lower Body"
+      "id": "92a0911d-1cce-4157-95f6-31f5c88d2d53",
+      "libraryId": "838682",
+      "slug": "estiramientos",
+      "name": "Estiramientos"
     },
     {
-      "id": "7793205f-3f0b-46c3-812a-6562ba06849a",
-      "slug": "pilates-upper-body",
-      "name": "Pilates | Upper Body"
+      "id": "97997538-5319-4279-ae94-17f5b1c5f117",
+      "libraryId": "838682",
+      "slug": "pilates",
+      "name": "Pilates"
     }
   ],
   "videos": [
     {
+      "id": "6b4b31e1-5225-4566-af6d-afb4e5b3ec29",
+      "libraryId": "838682",
+      "title": "Full Body · 6 min",
+      "collectionId": "42224f87-bccc-417b-a0ba-6b77de14cf74",
+      "durationSec": 346,
+      "width": 1920,
+      "height": 1080,
+      "thumbnail": "https://vz-9e97a7eb-c90.b-cdn.net/6b4b31e1-5225-4566-af6d-afb4e5b3ec29/thumbnail.jpg",
+      "uploadedAt": "2026-12-10T22:42:20.866",
+      "tags": []
+    },
+    {
+      "id": "2a5ad846-ad6b-4ef1-baab-aa2be66176d7",
+      "libraryId": "838682",
+      "title": "Lower Body · 5 min",
+      "collectionId": "92a0911d-1cce-4157-95f6-31f5c88d2d53",
+      "durationSec": 303,
+      "width": 1920,
+      "height": 1080,
+      "thumbnail": "https://vz-9e97a7eb-c90.b-cdn.net/2a5ad846-ad6b-4ef1-baab-aa2be66176d7/thumbnail.jpg",
+      "uploadedAt": "2026-12-10T22:42:12.372",
+      "tags": []
+    },
+    {
+      "id": "4ee2fa5f-0c68-4e54-91d1-4fd48b9f9a0b",
+      "libraryId": "838682",
+      "title": "Pierna y glúteo · 16 min",
+      "collectionId": "97997538-5319-4279-ae94-17f5b1c5f117",
+      "durationSec": 962,
+      "width": 1920,
+      "height": 1080,
+      "thumbnail": "https://vz-9e97a7eb-c90.b-cdn.net/4ee2fa5f-0c68-4e54-91d1-4fd48b9f9a0b/thumbnail.jpg",
+      "uploadedAt": "2026-12-10T22:35:27.261",
+      "tags": []
+    },
+    {
       "id": "e6bdee1f-f475-4944-89f4-3cfa090d05cb",
-      "title": "10 MINUTOS DE BRAZOS",
-      "collectionId": "7793205f-3f0b-46c3-812a-6562ba06849a",
+      "libraryId": "838682",
+      "title": "Brazos · 10 min",
+      "collectionId": "97997538-5319-4279-ae94-17f5b1c5f117",
       "durationSec": 593,
       "width": 1920,
       "height": 1080,
@@ -37,8 +83,9 @@
     },
     {
       "id": "b7c681e0-598b-4855-a788-4bf28412e07f",
-      "title": "5 MINUTOS DE BRAZOS",
-      "collectionId": "7793205f-3f0b-46c3-812a-6562ba06849a",
+      "libraryId": "838682",
+      "title": "Brazos · 6 min",
+      "collectionId": "97997538-5319-4279-ae94-17f5b1c5f117",
       "durationSec": 345,
       "width": 1920,
       "height": 1080,
@@ -48,8 +95,9 @@
     },
     {
       "id": "4d9485ca-772f-40c1-97a1-4ee69655cba3",
-      "title": "7 MINUTOS DE ABS",
-      "collectionId": "3f5e291d-bea4-4e8a-80fa-d700f1617818",
+      "libraryId": "838682",
+      "title": "Abs · 7 min",
+      "collectionId": "97997538-5319-4279-ae94-17f5b1c5f117",
       "durationSec": 435,
       "width": 1920,
       "height": 1080,
@@ -59,8 +107,9 @@
     },
     {
       "id": "fb417655-68e5-4c93-8895-d8e8fbbd5efd",
-      "title": "5 MINUTOS DE GLÚTEO",
-      "collectionId": "44f34ee2-b342-425f-942b-ca5ccfb943f1",
+      "libraryId": "838682",
+      "title": "Glúteo · 6 min",
+      "collectionId": "97997538-5319-4279-ae94-17f5b1c5f117",
       "durationSec": 381,
       "width": 1920,
       "height": 1080,
@@ -70,8 +119,9 @@
     },
     {
       "id": "c2efb9cb-3d43-4251-9d10-80d8a74ac91c",
-      "title": "20 MINUTOS DE BARRÉ",
-      "collectionId": "d8c48ab0-f3ad-469e-a6ed-6ce5eaaf2e11",
+      "libraryId": "838682",
+      "title": "Lower Body · 20 min",
+      "collectionId": "2048f53a-1519-4f7a-a4c0-13800eb70935",
       "durationSec": 1223,
       "width": 1920,
       "height": 1080,

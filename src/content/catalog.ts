@@ -1,19 +1,19 @@
-import { bunnyVideos, collectionOf, type BunnyVideo } from "./bunny";
+import { bunnyVideos, collectionOf, libraryOf, type BunnyVideo, type Section } from "./bunny";
 import type { ClassStyle, ClassType, Focus } from "./types";
 
 /**
- * Cómo se lee la organización de Bunny. Bunny no permite colecciones dentro de colecciones, así que los
- * niveles van en el nombre, separados por "|":
+ * Cómo se lee la organización de Bunny (Bunny no permite colecciones dentro de colecciones):
  *
- *   Movement | Pilates | Abs            → sección Movement, tipo Pilates, enfoque Abs
- *   Pilates | Lower Body                → sin sección: se asume Movement
- *   Barré | Lower Body | 20 minutos     → "20 minutos" se ignora (la duración sale del video)
- *   Cursos | 21 días para volver a ti   → sección Cursos (cuando se active)
+ *   Librería  = sección del sitio       Movement, Cursos, Meditaciones, Charlas (scripts/bunny/libraries.json)
+ *   Colección = tipo, o curso            Pilates, Barre, Estiramientos, Calentamientos · "21 días para volver a ti"
+ *   Título    = qué es el video          "Abs · 7 min", "Pierna y glúteo · 16 min"
  *
+ * Los minutos del título son solo para encontrarlo en Bunny: el sitio los quita y muestra la duración
+ * real del video. Todavía se entiende el formato viejo con barras en la colección ("Pilates | Abs").
  * Mayúsculas y tildes dan igual. Lo que no se reconoce no rompe nada: el video entra igual, sin ese dato.
  */
 
-export type Section = "movement" | "meditaciones" | "charlas" | "cursos";
+export type { Section };
 
 const norm = (s: string) =>
   s
@@ -88,23 +88,31 @@ export interface Placement {
   path: string[];
 }
 
-/** Sección y niveles de un video según el nombre de su colección. Sin colección: Movement. */
+/** Sección (la de su librería) y niveles (los de su colección) de un video. */
 export function placementOf(v: BunnyVideo): Placement {
   const parts = (collectionOf(v)?.name ?? "").split("|").map((s) => s.trim()).filter(Boolean);
-  const section = SECTIONS[norm(parts[0] ?? "")];
-  return section ? { section, path: parts.slice(1) } : { section: "movement", path: parts };
+  const named = SECTIONS[norm(parts[0] ?? "")];
+  const path = named ? parts.slice(1) : parts;
+  return { section: libraryOf(v)?.section ?? named ?? "movement", path };
 }
 
 export const typeOf = (segment: string | undefined) => TYPES[norm(segment ?? "")];
 
 export const videosIn = (section: Section) => bunnyVideos.filter((v) => placementOf(v).section === section);
 
-/** "10 MINUTOS DE BRAZOS" → "10 minutos de brazos". Los títulos con mayúsculas normales quedan igual. */
+/**
+ * Título para el sitio, sin los minutos (la duración real va aparte):
+ * "Abs · 7 min" → "Abs"; "10 MINUTOS DE BRAZOS" → "Brazos". Si solo quedan minutos, el título queda igual.
+ */
 export function prettyTitle(title: string): string {
-  const letters = title.replace(/[^\p{L}]/gu, "");
-  if (!letters || letters !== letters.toUpperCase()) return title;
-  const lower = title.toLocaleLowerCase("es");
-  return lower.charAt(0).toLocaleUpperCase("es") + lower.slice(1);
+  const stripped =
+    title
+      .replace(/^\s*\d+\s*(min(utos?)?|mins?)\.?\s*(de\s+)?/i, "")
+      .replace(/\s*[·|\-–—,]?\s*\d+\s*(min(utos?)?|mins?)\.?\s*$/i, "")
+      .trim() || title;
+  const letters = stripped.replace(/[^\p{L}]/gu, "");
+  const base = letters && letters === letters.toUpperCase() ? stripped.toLocaleLowerCase("es") : stripped;
+  return base.charAt(0).toLocaleUpperCase("es") + base.slice(1);
 }
 
 export const slugify = (s: string) =>

@@ -1,0 +1,6 @@
+{
+  "_comentario": "Una Video Library de Bunny por sección del sitio. Solo datos públicos (el id va en cada URL de embed). Las llaves NUNCA van aquí: el sync las lee de BUNNY_KEYS o BUNNY_API_KEY.",
+  "libraries": [
+    { "id": "838682", "section": "movement", "name": "Movement" }
+  ]
+}
