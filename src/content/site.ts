@@ -89,6 +89,10 @@ export const MEDITATIONS = {
   eyebrow: "Meditaciones",
   title: "Meditaciones",
   description: "Un espacio para hacer una pausa, escucharte y volver a ti. Elige la meditación que necesites hoy.",
+  empty: {
+    title: "Las primeras meditaciones llegan pronto.",
+    description: "Estamos grabándolas. En cuanto estén listas, aparecen aquí.",
+  },
 } as const;
 
 /* ---------------- Videos (Bunny Stream, en prueba) ---------------- */

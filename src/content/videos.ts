@@ -1,4 +1,5 @@
 import { EVENT_GALLERIES, MEDITATION_PHOTOS, STUDIO_PHOTOS } from "./media";
+import { bunnyVideos, toVideo } from "./bunny";
 import type { Photo, Video } from "./types";
 
 /**
@@ -65,57 +66,11 @@ const v = (id: string, kind: Video["kind"], durationSec: number, thumb: Photo): 
   placeholder: true,
 });
 
-export const videos: Video[] = [
-  // ---- Warm-ups compartidos (shorts de calentamiento) ----
-  v("wu-upper", "warmup", 5 * 60, T.visArriba),
-  v("wu-lower", "warmup", 5 * 60, T.charmsRodillas),
-  v("wu-full", "warmup", 10 * 60, T.instructora),
-
-  // ---- Pilates 5 min por zona ----
-  v("p5-arms", "class", 5 * 60, T.mindCruz),
-  v("p5-abs", "class", 5 * 60, T.visAbdomen),
-  v("p5-glutes", "class", 5 * 60, T.bwPuente),
-  v("p5-inner", "class", 5 * 60, T.visLateral),
-  v("p5-back", "class", 5 * 60, T.mindNino),
-  v("p5-biceps", "class", 5 * 60, T.mindRodillas),
-  v("p5-shoulders", "class", 5 * 60, T.charmsBrazos),
-  v("p5-triceps", "class", 5 * 60, T.mindArriba),
-  v("p5-hams", "class", 5 * 60, T.paintPerro),
-  v("p5-quads", "class", 5 * 60, T.mindEstocada),
-
-  // ---- Pilates 10 / 20 / completas ----
-  v("p10-legs", "class", 10 * 60, T.sentadilla),
-  v("p10-abs", "class", 10 * 60, T.paintPiernas),
-  v("p10-arms", "class", 10 * 60, T.gorra),
-  v("p20-upper", "class", 20 * 60, T.duo),
-  v("p20-lower", "class", 20 * 60, T.estocada),
-  v("p20-full", "class", 20 * 60, T.jouPatada),
-  v("p30-full", "class", 30 * 60, T.visArriba),
-  v("p40-full", "class", 40 * 60, T.charmsBrazos),
-
-  // ---- Barre ----
-  v("b20", "class", 20 * 60, T.mindArriba),
-  v("b40", "class", 40 * 60, T.visLateral),
-
-  // ---- Stretching ----
-  v("st-upper-5", "class", 5 * 60, T.estiramiento),
-  v("st-upper-10", "class", 10 * 60, T.meditacion),
-  v("st-lower-5", "class", 5 * 60, T.charmsNino),
-  v("st-lower-10", "class", 10 * 60, T.paintPerro),
-  v("st-full-5", "class", 5 * 60, T.mindNino),
-  v("st-full-10", "class", 10 * 60, T.charmsNino),
-
-  // ---- Meditaciones ----
-  v("m-morning-1", "meditation", 10 * 60, T.med2),
-  v("m-morning-2", "meditation", 5 * 60, T.med3),
-  v("m-night-1", "meditation", 15 * 60, T.med4),
-  v("m-night-2", "meditation", 20 * 60, T.med6),
-  v("m-stress-1", "meditation", 10 * 60, T.visMedita),
-  v("m-stress-2", "meditation", 5 * 60, T.med5),
-  v("m-abund-1", "meditation", 15 * 60, T.charmsMedita),
-  v("m-conf-1", "meditation", 10 * 60, T.paintCuencos),
-  v("m-amor-1", "meditation", 20 * 60, T.jouSonrie),
-
+/**
+ * Videos de muestra que quedan: solo los de Cursos y Charlas, que hoy no se ven en la web (Cursos
+ * está "Próximamente" y ninguna charla está publicada). Los reales llegan de Bunny.
+ */
+const samples: Video[] = [
   // ---- Lecciones de cursos (la portada de cada curso, ver courses.ts) ----
   v("l-21-01", "lesson", 12 * 60, T.gorra),
   v("l-21-02", "lesson", 9 * 60, T.gorra),
@@ -133,6 +88,8 @@ export const videos: Video[] = [
   v("t-sueno", "talk", 35 * 60, T.bwAudifonos),
   v("t-hab", "talk", 40 * 60, T.visSnack),
 ];
+
+export const videos: Video[] = [...samples, ...bunnyVideos.map(toVideo)];
 
 export const videoById = (id: string): Video => {
   const found = videos.find((x) => x.id === id);

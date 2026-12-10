@@ -19,7 +19,8 @@ import { CLASS_STYLE_LABEL, CLASS_TYPE_SINGULAR, LEVEL_LABEL } from "@/lib/movem
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
-  return classes.map((c) => ({ slug: c.slug }));
+  // El export estático exige al menos una ruta: sin clases en Bunny se genera una que responde 404.
+  return classes.length ? classes.map((c) => ({ slug: c.slug })) : [{ slug: "pronto" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/movement/[slug]">): Promise<Metadata> {

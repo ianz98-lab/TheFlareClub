@@ -71,7 +71,10 @@ export interface MovementClass {
   instructorId: string;
   type: ClassType;
   style: ClassStyle;
-  duration: DurationBucket;
+  /** Minutos reales del video (redondeados) */
+  duration: number;
+  /** Rango para el filtro de Duración (el más cercano a `duration`) */
+  bucket: DurationBucket;
   focus: Focus[];
   level: Level;
   equipment: string[];

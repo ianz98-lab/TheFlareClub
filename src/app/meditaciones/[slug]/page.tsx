@@ -17,7 +17,8 @@ import { FEELINGS, MOMENTS, labelOf } from "@/content/taxonomies";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
-  return meditations.map((m) => ({ slug: m.slug }));
+  // El export estático exige al menos una ruta: sin meditaciones se genera una que responde 404.
+  return meditations.length ? meditations.map((m) => ({ slug: m.slug })) : [{ slug: "pronto" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/meditaciones/[slug]">): Promise<Metadata> {

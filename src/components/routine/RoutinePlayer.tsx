@@ -10,7 +10,7 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { NewTabHint } from "@/components/ui/NewTabHint";
 import { PlayOverlay } from "@/components/ui/PlayOverlay";
 import { PlaceholderNotice, usePlayingFlag } from "@/components/VideoPlayer";
-import { embedUrl, useVimeoEvents } from "@/lib/video";
+import { embedUrl, usePlayerEvents } from "@/lib/video";
 import { useLocal } from "@/lib/local-store";
 import { useAuth } from "@/lib/auth";
 import { DUR, EASE_OUT, RISE } from "@/lib/motion";
@@ -193,7 +193,7 @@ export function RoutinePlayer() {
   });
 
   // El fin del video de Vimeo cuenta como "Terminé"
-  useVimeoEvents(iframe, { ended: () => finish() }, Boolean(live && current?.video.provider === "vimeo"));
+  usePlayerEvents(iframe, current?.video.provider, { ended: () => finish() }, Boolean(live));
 
   // Cuenta regresiva entre videos
   useEffect(() => {
