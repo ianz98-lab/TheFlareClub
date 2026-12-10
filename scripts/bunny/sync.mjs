@@ -2,7 +2,7 @@
 /**
  * Sincroniza la Video Library de Bunny Stream con src/content/bunny.json (la lee la página /videos).
  *
- * Lo corre la GitHub Action .github/workflows/bunny-sync.yml cada 15 min y a mano (workflow_dispatch).
+ * Lo corre la GitHub Action .github/workflows/bunny-sync.yml a mano (workflow_dispatch).
  * Las colecciones de Bunny son las categorías de la página: Mariana sube cada video a su colección y
  * no hace falta nada más. Solo entran los videos ya procesados (status 4).
  *

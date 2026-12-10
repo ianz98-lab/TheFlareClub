@@ -12,7 +12,7 @@ const HERO = STUDIO_PHOTOS.instructora;
 export const metadata = { ...pageMetadata({ title: VIDEO_LIBRARY.title, description: VIDEO_LIBRARY.description, path: "/videos", image: HERO }), robots: { index: false, follow: false } };
 
 /**
- * Videos: la Video Library de Bunny Stream (src/content/bunny.json, sincronizada cada 15 min por la
+ * Videos: la Video Library de Bunny Stream (src/content/bunny.json, sincronizada a mano con la
  * GitHub Action bunny-sync). Las colecciones de Bunny son las pestañas.
  */
 export default function VideosPage() {

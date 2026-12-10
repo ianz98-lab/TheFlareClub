@@ -2,7 +2,7 @@ import data from "./bunny.json";
 import type { Video } from "./types";
 
 /**
- * Videos de Bunny Stream. bunny.json lo genera scripts/bunny/sync.mjs (GitHub Action cada 15 min):
+ * Videos de Bunny Stream. bunny.json lo genera scripts/bunny/sync.mjs (GitHub Action bunny-sync, a mano):
  * no se edita a mano. Las colecciones de Bunny son las categorías de /videos.
  */
 

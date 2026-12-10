@@ -2,9 +2,9 @@ name: Sincronizar videos de Bunny
 
 # Lee la Video Library de Bunny Stream y actualiza src/content/bunny.json (scripts/bunny/sync.mjs).
 # Si hubo cambios, hace commit en main y vuelve a publicar el sitio (pages.yml). Si no, no hace nada.
+# Por ahora solo a mano (Ian, 10-dic): Actions → "Sincronizar videos de Bunny" → Run workflow.
+# Para que corra solo, agregar:  schedule: [{ cron: "*/15 * * * *" }]
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
